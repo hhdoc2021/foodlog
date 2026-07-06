@@ -23,7 +23,7 @@ export function useDrinkCategoryTotals(startDate: string, endDate: string) {
     queryFn: () => fetchDrinkAmountsInRange(startDate, endDate),
   })
 
-  const { totals, mlTotal, glassTotal } = useMemo(() => {
+  const { totals, unitTotals } = useMemo(() => {
     const rows = query.data ?? []
 
     const totals: CategoryTotal[] = DRINK_CATEGORY_OPTIONS.map((opt) => {
@@ -37,14 +37,12 @@ export function useDrinkCategoryTotals(startDate: string, endDate: string) {
       }
     })
 
-    const mlTotal = totals
-      .filter((t) => t.unit === 'ml')
-      .reduce((sum, t) => sum + t.total, 0)
-    const glassTotal = totals
-      .filter((t) => t.unit === 'glass')
-      .reduce((sum, t) => sum + t.total, 0)
+    const unitTotals: Partial<Record<DrinkUnit, number>> = {}
+    for (const t of totals) {
+      unitTotals[t.unit] = (unitTotals[t.unit] ?? 0) + t.total
+    }
 
-    return { totals, mlTotal, glassTotal }
+    return { totals, unitTotals }
   }, [query.data])
 
   return {
@@ -52,8 +50,7 @@ export function useDrinkCategoryTotals(startDate: string, endDate: string) {
     isError: query.isError,
     error: query.error,
     totals,
-    mlTotal,
-    glassTotal,
+    unitTotals,
     refetch: query.refetch,
   }
 }

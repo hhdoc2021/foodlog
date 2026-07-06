@@ -2,12 +2,16 @@ import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { QueryState } from '@/components/state/query-state'
+import { DRINK_UNIT_LABELS } from '@/features/drink-records/constants'
+import type { DrinkUnit } from '@/features/drink-records/constants'
 import {
   formatMonthLabel,
   getMonthRange,
   shiftMonth,
 } from '@/features/calendar/date-utils'
 import { useDrinkCategoryTotals } from './use-drink-category-totals'
+
+const UNIT_SUMMARY_ORDER: DrinkUnit[] = ['ml', 'glass', 'bottle']
 
 export function DrinkCategoryStats() {
   const now = new Date()
@@ -17,7 +21,7 @@ export function DrinkCategoryStats() {
   })
 
   const { start, end } = getMonthRange(view.year, view.month)
-  const { isPending, isError, error, totals, mlTotal, glassTotal, refetch } =
+  const { isPending, isError, error, totals, unitTotals, refetch } =
     useDrinkCategoryTotals(start, end)
 
   return (
@@ -50,19 +54,21 @@ export function DrinkCategoryStats() {
         error={error}
         onRetry={refetch}
       >
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <div className="rounded-lg border border-border p-3 text-center">
-            <p className="text-lg font-semibold">
-              {mlTotal.toLocaleString()}ml
-            </p>
-            <p className="text-xs text-muted-foreground">음료 섭취량</p>
-          </div>
-          <div className="rounded-lg border border-border p-3 text-center">
-            <p className="text-lg font-semibold">
-              {glassTotal.toLocaleString()}잔
-            </p>
-            <p className="text-xs text-muted-foreground">주류 섭취량</p>
-          </div>
+        <div className="mt-4 grid grid-cols-3 gap-2">
+          {UNIT_SUMMARY_ORDER.map((unit) => (
+            <div
+              key={unit}
+              className="rounded-lg border border-border p-3 text-center"
+            >
+              <p className="text-lg font-semibold">
+                {(unitTotals[unit] ?? 0).toLocaleString()}
+                {DRINK_UNIT_LABELS[unit]}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {unit === 'ml' ? '음료 섭취량' : `${DRINK_UNIT_LABELS[unit]} 단위 주류`}
+              </p>
+            </div>
+          ))}
         </div>
 
         <ul className="mt-4 flex flex-col gap-2">
@@ -74,7 +80,7 @@ export function DrinkCategoryStats() {
               <span>{t.label}</span>
               <span className="text-muted-foreground">
                 {t.count > 0
-                  ? `${t.total.toLocaleString()}${t.unit === 'ml' ? 'ml' : '잔'} · ${t.count}회`
+                  ? `${t.total.toLocaleString()}${DRINK_UNIT_LABELS[t.unit]} · ${t.count}회`
                   : '기록 없음'}
               </span>
             </li>

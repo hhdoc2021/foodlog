@@ -12,23 +12,25 @@ export const DRINK_CATEGORY_OPTIONS: { value: DrinkCategory; label: string }[] =
   { value: 'other_alcohol', label: '기타 주류' },
 ]
 
-export type DrinkUnit = 'ml' | 'glass'
+export type DrinkUnit = 'ml' | 'glass' | 'bottle'
 
 // Fixed unit per category so amounts are comparable for stats: non-alcoholic
-// drinks are logged by volume, alcohol by serving count.
+// drinks are logged by volume, others by the serving count that's most
+// natural for how they're typically consumed/sold.
 export const DRINK_CATEGORY_UNIT: Record<DrinkCategory, DrinkUnit> = {
   coffee: 'ml',
   tea: 'ml',
   soda: 'ml',
   juice: 'ml',
-  beer: 'glass',
-  soju: 'glass',
+  beer: 'bottle',
+  soju: 'bottle',
   wine: 'glass',
-  whiskey: 'glass',
+  whiskey: 'bottle',
   other_alcohol: 'glass',
 }
 
 export const DRINK_UNIT_LABELS: Record<DrinkUnit, string> = {
   ml: 'ml',
   glass: '잔',
+  bottle: '병',
 }
