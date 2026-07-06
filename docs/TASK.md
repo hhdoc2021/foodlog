@@ -35,7 +35,7 @@ Food Log MVP
   - [x] 실제 Supabase 프로젝트에 마이그레이션 적용 (REST API로 3개 테이블 확인 완료)
 - [x] Supabase Storage 버킷 생성 (`record-images`, public) — anon 쓰기 RLS 정책은 Phase 2(음식 기록)에서 추가 예정
 - [ ] Claude API 키 발급 — **사용자 직접 진행, 나중에 설정** (`.env.example`에 `ANTHROPIC_API_KEY` 자리 마련됨)
-- [ ] Vercel 프로젝트 연결 및 배포 파이프라인 확인 (GitHub 연동) — **웹 콘솔 로그인 필요, 사용자 직접 진행**
+- [x] Vercel 프로젝트 연결 및 배포 파이프라인 확인 (GitHub 연동) — 사용자가 직접 Vercel 대시보드에서 연결/배포 완료, 프로덕션 URL: https://foodlog-henna.vercel.app/
 
 ---
 
@@ -110,10 +110,10 @@ Food Log MVP
 
 ## Phase 8. QA / 폴리시 / 배포
 
-- [ ] "30초 안에 기록 완료" 골든 패스 수동 테스트 (텍스트/이미지/음성 각각)
-- [ ] 모바일 반응형 점검
-- [ ] 이미지 업로드 실패, AI 응답 실패 등 엣지 케이스 점검
-- [ ] Vercel 프로덕션 배포 및 최종 확인
+- [x] "30초 안에 기록 완료" 골든 패스 테스트 (텍스트/이미지) — 음성은 Phase 9 미구현이라 범위 제외. 프로덕션(Vercel)에서 텍스트만 저장 0.3초, 텍스트+이미지 저장 0.8초로 확인, 30초 목표 대비 여유 충분
+- [x] 모바일 반응형 점검 — 390×844(iPhone 기준), 360×740(작은 폰 기준) 두 뷰포트에서 Home/Calendar/Add(음식·음료·물)/Settings 전 페이지 스크린샷 확인, 레이아웃 깨짐 없음
+- [x] 이미지 업로드 실패, AI 응답 실패 등 엣지 케이스 점검 — 이미지 8MB 초과 차단, 이미지 아닌 파일 형식 차단, 저장 API 실패 시 에러 상태+재시도 버튼 정상 동작(재시도 성공까지 확인). AI 응답 실패는 Phase 9 미구현이라 해당 없음
+- [x] Vercel 프로덕션 배포 및 최종 확인 — 배포 직후 `/calendar`, `/add`, `/settings` 직접 접속(새로고침 시나리오)이 404 나는 것을 발견, `app/vercel.json`에 SPA rewrite 규칙 추가로 수정 후 재배포 확인. 프로덕션 Supabase 연동(실제 저장/조회) Playwright로 검증 완료, 테스트 데이터는 모두 정리함
 
 ---
 
