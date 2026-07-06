@@ -8,7 +8,7 @@ export interface CreateDrinkRecordInput {
   time: string
   category: DrinkCategory | null
   drinkName: string
-  quantity: string | null
+  amount: number | null
 }
 
 export function useCreateDrinkRecord() {
@@ -21,7 +21,7 @@ export function useCreateDrinkRecord() {
         time: input.time,
         category: input.category,
         drink_name: input.drinkName,
-        quantity: input.quantity,
+        amount: input.amount,
       }),
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({

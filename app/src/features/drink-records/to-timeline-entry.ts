@@ -1,5 +1,9 @@
 import type { TimelineEntry } from '@/features/timeline/types'
-import { DRINK_CATEGORY_OPTIONS } from './constants'
+import {
+  DRINK_CATEGORY_OPTIONS,
+  DRINK_CATEGORY_UNIT,
+  DRINK_UNIT_LABELS,
+} from './constants'
 import type { DrinkRecord } from './types'
 
 const DRINK_CATEGORY_LABELS = Object.fromEntries(
@@ -7,9 +11,14 @@ const DRINK_CATEGORY_LABELS = Object.fromEntries(
 )
 
 export function toTimelineEntry(record: DrinkRecord): TimelineEntry {
+  const amountText =
+    record.amount != null
+      ? `${record.amount}${record.category ? DRINK_UNIT_LABELS[DRINK_CATEGORY_UNIT[record.category]] : ''}`
+      : null
+
   const subtitle = [
     record.category ? DRINK_CATEGORY_LABELS[record.category] : null,
-    record.quantity,
+    amountText,
   ]
     .filter(Boolean)
     .join(' · ')

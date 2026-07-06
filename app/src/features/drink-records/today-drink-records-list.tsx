@@ -1,11 +1,22 @@
 import { getNowDateInputValue } from '@/lib/datetime'
 import { QueryState } from '@/components/state/query-state'
 import { useDrinkRecordsByDate } from './use-drink-records-by-date'
-import { DRINK_CATEGORY_OPTIONS } from './constants'
+import {
+  DRINK_CATEGORY_OPTIONS,
+  DRINK_CATEGORY_UNIT,
+  DRINK_UNIT_LABELS,
+} from './constants'
+import type { DrinkCategory } from './types'
 
 const DRINK_CATEGORY_LABELS = Object.fromEntries(
   DRINK_CATEGORY_OPTIONS.map((opt) => [opt.value, opt.label]),
 )
+
+function formatAmount(amount: number | null, category: DrinkCategory | null) {
+  if (amount == null) return null
+  const unitLabel = category ? DRINK_UNIT_LABELS[DRINK_CATEGORY_UNIT[category]] : ''
+  return `${amount}${unitLabel}`
+}
 
 export function TodayDrinkRecordsList() {
   const today = getNowDateInputValue()
@@ -41,7 +52,8 @@ export function TodayDrinkRecordsList() {
                   {record.time.slice(0, 5)}
                   {record.category &&
                     ` · ${DRINK_CATEGORY_LABELS[record.category]}`}
-                  {record.quantity && ` · ${record.quantity}`}
+                  {formatAmount(record.amount, record.category) &&
+                    ` · ${formatAmount(record.amount, record.category)}`}
                 </p>
               </li>
             ))}

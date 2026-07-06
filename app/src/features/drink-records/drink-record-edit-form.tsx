@@ -7,7 +7,11 @@ import { Label } from '@/components/ui/label'
 import { Select } from '@/components/ui/select'
 import { ErrorState } from '@/components/state/error-state'
 import { ConfirmDeleteButton } from '@/components/shared/confirm-delete-button'
-import { DRINK_CATEGORY_OPTIONS } from './constants'
+import {
+  DRINK_CATEGORY_OPTIONS,
+  DRINK_CATEGORY_UNIT,
+  DRINK_UNIT_LABELS,
+} from './constants'
 import { useUpdateDrinkRecord } from './use-update-drink-record'
 import { useDeleteDrinkRecord } from './use-delete-drink-record'
 import type { DrinkCategory, DrinkRecord } from './types'
@@ -20,10 +24,11 @@ export function DrinkRecordEditForm({ record }: { record: DrinkRecord }) {
     record.category ?? '',
   )
   const [drinkName, setDrinkName] = useState(record.drink_name)
-  const [quantity, setQuantity] = useState(record.quantity ?? '')
+  const [amount, setAmount] = useState(record.amount?.toString() ?? '')
 
   const updateMutation = useUpdateDrinkRecord()
   const deleteMutation = useDeleteDrinkRecord()
+  const unitLabel = category ? DRINK_UNIT_LABELS[DRINK_CATEGORY_UNIT[category]] : null
 
   function handleSave() {
     updateMutation.mutate(
@@ -33,7 +38,7 @@ export function DrinkRecordEditForm({ record }: { record: DrinkRecord }) {
         time,
         category: category || null,
         drinkName: drinkName.trim(),
-        quantity: quantity.trim() || null,
+        amount: amount.trim() ? Number(amount.trim()) : null,
       },
       { onSuccess: () => navigate(-1) },
     )
@@ -98,14 +103,22 @@ export function DrinkRecordEditForm({ record }: { record: DrinkRecord }) {
       </div>
 
       <div>
-        <Label htmlFor="drink-edit-quantity">수량</Label>
-        <Input
-          id="drink-edit-quantity"
-          className="mt-1"
-          placeholder="예: 1잔, 500ml"
-          value={quantity}
-          onChange={(e) => setQuantity(e.target.value)}
-        />
+        <Label htmlFor="drink-edit-amount">수량</Label>
+        <div className="mt-1 flex items-center gap-2">
+          <Input
+            id="drink-edit-amount"
+            type="number"
+            inputMode="decimal"
+            min="0"
+            step="0.1"
+            placeholder="예: 300"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+          <span className="w-8 shrink-0 text-sm text-muted-foreground">
+            {unitLabel ?? '단위'}
+          </span>
+        </div>
       </div>
 
       <Button

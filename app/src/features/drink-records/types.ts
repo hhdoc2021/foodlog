@@ -17,6 +17,7 @@ export interface DrinkRecord {
   drink_name: string
   category: DrinkCategory | null
   quantity: string | null
+  amount: number | null
   created_at: string
 }
 
@@ -25,5 +26,5 @@ export interface DrinkRecordInsert {
   time: string
   drink_name: string
   category: DrinkCategory | null
-  quantity: string | null
+  amount: number | null
 }

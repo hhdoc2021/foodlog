@@ -6,7 +6,11 @@ import { Label } from '@/components/ui/label'
 import { Select } from '@/components/ui/select'
 import { ErrorState } from '@/components/state/error-state'
 import { getNowDateInputValue, getNowTimeInputValue } from '@/lib/datetime'
-import { DRINK_CATEGORY_OPTIONS } from './constants'
+import {
+  DRINK_CATEGORY_OPTIONS,
+  DRINK_CATEGORY_UNIT,
+  DRINK_UNIT_LABELS,
+} from './constants'
 import { useCreateDrinkRecord } from './use-create-drink-record'
 import type { DrinkCategory } from './types'
 
@@ -15,9 +19,10 @@ export function DrinkRecordForm() {
   const [time, setTime] = useState(getNowTimeInputValue)
   const [category, setCategory] = useState<DrinkCategory | ''>('')
   const [drinkName, setDrinkName] = useState('')
-  const [quantity, setQuantity] = useState('')
+  const [amount, setAmount] = useState('')
 
   const mutation = useCreateDrinkRecord()
+  const unitLabel = category ? DRINK_UNIT_LABELS[DRINK_CATEGORY_UNIT[category]] : null
 
   function handleSave() {
     mutation.mutate(
@@ -26,12 +31,12 @@ export function DrinkRecordForm() {
         time,
         category: category || null,
         drinkName: drinkName.trim(),
-        quantity: quantity.trim() || null,
+        amount: amount.trim() ? Number(amount.trim()) : null,
       },
       {
         onSuccess: () => {
           setDrinkName('')
-          setQuantity('')
+          setAmount('')
           setDate(getNowDateInputValue())
           setTime(getNowTimeInputValue())
         },
@@ -95,14 +100,22 @@ export function DrinkRecordForm() {
       </div>
 
       <div>
-        <Label htmlFor="drink-quantity">수량</Label>
-        <Input
-          id="drink-quantity"
-          className="mt-1"
-          placeholder="예: 1잔, 500ml"
-          value={quantity}
-          onChange={(e) => setQuantity(e.target.value)}
-        />
+        <Label htmlFor="drink-amount">수량</Label>
+        <div className="mt-1 flex items-center gap-2">
+          <Input
+            id="drink-amount"
+            type="number"
+            inputMode="decimal"
+            min="0"
+            step="0.1"
+            placeholder="예: 300"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+          <span className="w-8 shrink-0 text-sm text-muted-foreground">
+            {unitLabel ?? '단위'}
+          </span>
+        </div>
       </div>
 
       <Button

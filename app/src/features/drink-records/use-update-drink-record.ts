@@ -9,7 +9,7 @@ export interface UpdateDrinkRecordInput {
   time: string
   category: DrinkCategory | null
   drinkName: string
-  quantity: string | null
+  amount: number | null
 }
 
 export function useUpdateDrinkRecord() {
@@ -22,7 +22,7 @@ export function useUpdateDrinkRecord() {
         time: input.time,
         category: input.category,
         drink_name: input.drinkName,
-        quantity: input.quantity,
+        amount: input.amount,
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: drinkRecordKeys.all })

@@ -13,6 +13,16 @@ export function getMonthGridDates(year: number, month: number): Date[] {
   })
 }
 
+export function getMonthRange(
+  year: number,
+  month: number,
+): { start: string; end: string } {
+  return {
+    start: formatDateInputValue(new Date(year, month, 1)),
+    end: formatDateInputValue(new Date(year, month + 1, 0)),
+  }
+}
+
 export function getMonthGridRange(
   year: number,
   month: number,
