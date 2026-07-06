@@ -28,6 +28,17 @@ export async function fetchDrinkRecordDatesInRange(
   return data.map((row) => row.date)
 }
 
+export async function fetchDrinkRecordById(id: string): Promise<DrinkRecord> {
+  const { data, error } = await supabase
+    .from('drink_records')
+    .select('*')
+    .eq('id', id)
+    .single()
+
+  if (error) throw error
+  return data
+}
+
 export async function insertDrinkRecord(
   payload: DrinkRecordInsert,
 ): Promise<DrinkRecord> {
@@ -39,4 +50,24 @@ export async function insertDrinkRecord(
 
   if (error) throw error
   return data
+}
+
+export async function updateDrinkRecord(
+  id: string,
+  payload: DrinkRecordInsert,
+): Promise<DrinkRecord> {
+  const { data, error } = await supabase
+    .from('drink_records')
+    .update(payload)
+    .eq('id', id)
+    .select()
+    .single()
+
+  if (error) throw error
+  return data
+}
+
+export async function deleteDrinkRecord(id: string): Promise<void> {
+  const { error } = await supabase.from('drink_records').delete().eq('id', id)
+  if (error) throw error
 }

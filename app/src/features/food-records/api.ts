@@ -28,6 +28,17 @@ export async function fetchFoodRecordDatesInRange(
   return data.map((row) => row.date)
 }
 
+export async function fetchFoodRecordById(id: string): Promise<FoodRecord> {
+  const { data, error } = await supabase
+    .from('food_records')
+    .select('*')
+    .eq('id', id)
+    .single()
+
+  if (error) throw error
+  return data
+}
+
 export async function uploadFoodImage(file: File): Promise<string> {
   const ext = file.name.split('.').pop() ?? 'jpg'
   const path = `food/${crypto.randomUUID()}.${ext}`
@@ -53,4 +64,24 @@ export async function insertFoodRecord(
 
   if (error) throw error
   return data
+}
+
+export async function updateFoodRecord(
+  id: string,
+  payload: FoodRecordInsert,
+): Promise<FoodRecord> {
+  const { data, error } = await supabase
+    .from('food_records')
+    .update(payload)
+    .eq('id', id)
+    .select()
+    .single()
+
+  if (error) throw error
+  return data
+}
+
+export async function deleteFoodRecord(id: string): Promise<void> {
+  const { error } = await supabase.from('food_records').delete().eq('id', id)
+  if (error) throw error
 }

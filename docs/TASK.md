@@ -91,6 +91,7 @@ Food Log MVP
 - [x] 타임라인 뷰 컴포넌트 (`TimelineList`, 시간순 정렬, 음식=amber Utensils/음료=sky GlassWater 아이콘 구분)
 - [x] 기록 없는 날짜 빈 상태 UI ("이 날짜에는 기록이 없습니다.")
 - [x] (추가) 월간 달력 날짜 셀에 음식/음료/물 기록 여부를 색상 dot으로 표시 (`useMonthRecordIndicators`, 타임라인과 동일한 amber/sky/cyan 색상 재사용, 달력 그리드 42일 범위를 한 번에 조회)
+- [x] (추가) 타임라인 항목 탭 → 기록 수정/삭제 화면 (`/edit/:type/:id`, 음식/음료/물 타입별 수정 폼 + 삭제(확인 2단계) 제공, 저장·삭제 후 이전 화면으로 복귀)
 
 ---
 

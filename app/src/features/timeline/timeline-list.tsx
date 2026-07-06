@@ -1,4 +1,5 @@
-import { CalendarX } from 'lucide-react'
+import { Link } from 'react-router'
+import { CalendarX, ChevronRight } from 'lucide-react'
 import { QueryState } from '@/components/state/query-state'
 import { useTimelineForDate } from './use-timeline-for-date'
 import { TIMELINE_TYPE_STYLES } from './constants'
@@ -28,31 +29,34 @@ export function TimelineList({ date }: { date: string }) {
             const Icon = style.icon
 
             return (
-              <li
-                key={`${entry.type}-${entry.id}`}
-                className="flex items-center gap-3 rounded-lg border border-border p-2"
-              >
-                <div
-                  className={`flex size-8 shrink-0 items-center justify-center rounded-full ${style.badgeClassName}`}
+              <li key={`${entry.type}-${entry.id}`}>
+                <Link
+                  to={`/edit/${entry.type}/${entry.id}`}
+                  className="flex items-center gap-3 rounded-lg border border-border p-2 transition-colors hover:bg-muted"
                 >
-                  <Icon className={`size-4 ${style.iconClassName}`} />
-                </div>
-                {entry.imageUrl && (
-                  <img
-                    src={entry.imageUrl}
-                    alt=""
-                    className="size-10 rounded-md object-cover"
-                  />
-                )}
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">
-                    {entry.title}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {entry.time.slice(0, 5)}
-                    {entry.subtitle && ` · ${entry.subtitle}`}
-                  </p>
-                </div>
+                  <div
+                    className={`flex size-8 shrink-0 items-center justify-center rounded-full ${style.badgeClassName}`}
+                  >
+                    <Icon className={`size-4 ${style.iconClassName}`} />
+                  </div>
+                  {entry.imageUrl && (
+                    <img
+                      src={entry.imageUrl}
+                      alt=""
+                      className="size-10 rounded-md object-cover"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">
+                      {entry.title}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {entry.time.slice(0, 5)}
+                      {entry.subtitle && ` · ${entry.subtitle}`}
+                    </p>
+                  </div>
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+                </Link>
               </li>
             )
           })}
