@@ -14,6 +14,20 @@ export async function fetchFoodRecordsByDate(
   return data
 }
 
+export async function fetchFoodRecordDatesInRange(
+  startDate: string,
+  endDate: string,
+): Promise<string[]> {
+  const { data, error } = await supabase
+    .from('food_records')
+    .select('date')
+    .gte('date', startDate)
+    .lte('date', endDate)
+
+  if (error) throw error
+  return data.map((row) => row.date)
+}
+
 export async function uploadFoodImage(file: File): Promise<string> {
   const ext = file.name.split('.').pop() ?? 'jpg'
   const path = `food/${crypto.randomUUID()}.${ext}`

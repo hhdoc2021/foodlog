@@ -3,14 +3,20 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { formatDateInputValue, parseDateInputValue } from '@/lib/datetime'
+import { TIMELINE_TYPE_STYLES } from '@/features/timeline/constants'
+import type { TimelineEntryType } from '@/features/timeline/types'
 import {
   WEEKDAY_LABELS,
   formatMonthLabel,
   getMonthGridDates,
+  getMonthGridRange,
   isSameDate,
   isSameMonth,
   shiftMonth,
 } from './date-utils'
+import { useMonthRecordIndicators } from './use-month-record-indicators'
+
+const INDICATOR_TYPE_ORDER: TimelineEntryType[] = ['food', 'drink', 'water']
 
 interface MonthCalendarProps {
   selectedDate: string
@@ -34,6 +40,11 @@ export function MonthCalendar({
 
   const today = new Date()
   const gridDates = getMonthGridDates(view.year, view.month)
+  const gridRange = getMonthGridRange(view.year, view.month)
+  const { indicators } = useMonthRecordIndicators(
+    gridRange.start,
+    gridRange.end,
+  )
 
   return (
     <div className="mt-3">
@@ -72,14 +83,16 @@ export function MonthCalendar({
           const inMonth = isSameMonth(date, view.year, view.month)
           const isSelected = isSameDate(date, selected)
           const isToday = isSameDate(date, today)
+          const dateValue = formatDateInputValue(date)
+          const recordTypes = indicators[dateValue]
 
           return (
             <button
               key={date.toISOString()}
               type="button"
-              onClick={() => onSelectDate(formatDateInputValue(date))}
+              onClick={() => onSelectDate(dateValue)}
               className={cn(
-                'aspect-square rounded-lg text-sm transition-colors',
+                'flex aspect-square flex-col items-center justify-center gap-0.5 rounded-lg text-sm transition-colors',
                 isSelected
                   ? 'bg-primary text-primary-foreground'
                   : isToday
@@ -88,7 +101,21 @@ export function MonthCalendar({
                 !inMonth && !isSelected && 'text-muted-foreground/50',
               )}
             >
-              {date.getDate()}
+              <span>{date.getDate()}</span>
+              <span className="flex h-1 gap-0.5">
+                {recordTypes &&
+                  INDICATOR_TYPE_ORDER.filter((type) =>
+                    recordTypes.has(type),
+                  ).map((type) => (
+                    <span
+                      key={type}
+                      className={cn(
+                        'size-1 rounded-full',
+                        TIMELINE_TYPE_STYLES[type].dotClassName,
+                      )}
+                    />
+                  ))}
+              </span>
             </button>
           )
         })}

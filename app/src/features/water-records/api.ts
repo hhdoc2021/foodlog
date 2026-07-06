@@ -14,6 +14,20 @@ export async function fetchWaterRecordsByDate(
   return data
 }
 
+export async function fetchWaterRecordDatesInRange(
+  startDate: string,
+  endDate: string,
+): Promise<string[]> {
+  const { data, error } = await supabase
+    .from('water_records')
+    .select('date')
+    .gte('date', startDate)
+    .lte('date', endDate)
+
+  if (error) throw error
+  return data.map((row) => row.date)
+}
+
 export async function insertWaterRecord(
   payload: WaterRecordInsert,
 ): Promise<WaterRecord> {

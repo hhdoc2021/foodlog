@@ -1,3 +1,5 @@
+import { formatDateInputValue } from '@/lib/datetime'
+
 export const WEEKDAY_LABELS = ['일', '월', '화', '수', '목', '금', '토']
 
 export function getMonthGridDates(year: number, month: number): Date[] {
@@ -9,6 +11,17 @@ export function getMonthGridDates(year: number, month: number): Date[] {
     d.setDate(gridStart.getDate() + i)
     return d
   })
+}
+
+export function getMonthGridRange(
+  year: number,
+  month: number,
+): { start: string; end: string } {
+  const gridDates = getMonthGridDates(year, month)
+  return {
+    start: formatDateInputValue(gridDates[0]),
+    end: formatDateInputValue(gridDates[gridDates.length - 1]),
+  }
 }
 
 export function shiftMonth(
