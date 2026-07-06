@@ -24,7 +24,7 @@ export const DRINK_CATEGORY_UNIT: Record<DrinkCategory, DrinkUnit> = {
   juice: 'ml',
   beer: 'bottle',
   soju: 'bottle',
-  wine: 'glass',
+  wine: 'bottle',
   whiskey: 'bottle',
   other_alcohol: 'glass',
 }
